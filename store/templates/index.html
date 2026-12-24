@@ -1,11 +1,18 @@
 <!DOCTYPE html>
-<html lang="en">
+<html>
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>index page</title>
+    <title>Home - My Portal</title>
+    <style>
+        body { font-family: Arial; text-align: center; margin-top: 80px; }
+        .btn { padding: 10px 20px; text-decoration: none; color: white; background: #007bff; border-radius: 5px; margin: 10px; }
+        .btn-green { background: #28a745; }
+    </style>
 </head>
 <body>
-  <h1>this is a simple django project for learning</h1>
+    <h1>हमारे पोर्टल में आपका स्वागत है</h1>
+    <p>आगे बढ़ने के लिए लॉगिन करें या नया अकाउंट बनाएं।</p>
+    <br>
+    <a href="{% url 'login' %}" class="btn">Login करें</a>
+    <a href="{% url 'register' %}" class="btn btn-green">Register (Sign Up) करें</a>
 </body>
 </html>

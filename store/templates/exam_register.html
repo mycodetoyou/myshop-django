@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>index page</title>
+</head>
+<body>
+  <h1>Student Registration Form</h1>
+  <form method="POST" action="">
+    {% csrf_token %}
+    <label for="name">Name:</label>
+    <input type="text" id="name" name="name" placeholder="Enter your name" required><br><br>
+
+    <label for="fname">Father's Name:</label>
+    <input type="text" id="fname" name="fname" placeholder="Enter your father's name" required><br><br>
+
+    <label for="mname">Mother's Name:</label>
+    <input type="text" id="mname" name="mname" placeholder="Enter your mother's name" required><br><br>
+    {% comment %} <label for="age">Age:</label>
+    <input type="number" id="age" name="age" required><br><br> {% endcomment %}
+
+    <label for="email">Email:</label>
+    <input type="email" id="email" name="email" placeholder="Enter your email" required><br><br>
+
+    <label for="course">Course:</label>
+    <input type="text" id="course" name="course" placeholder="Enter your course" required><br><br>
+
+    <button type="submit">Submit</button>
+  </form>
+
+  <h3>Registered Students </h3>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Father's Name</th>
+          <th>Mother's Name</th>
+          <th>Email</th>
+          <th>Course</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for student in students %}
+        <tr>
+          <td>{{ student.name }}</td>
+          <td>{{ student.fname }}</td>
+          <td>{{ student.mname }}</td>
+          <td>{{ student.email }}</td>
+          <td>{{ student.course }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+ 
+</body>
+</html>

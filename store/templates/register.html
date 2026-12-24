@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Register</title>
+    <style>
+        body { font-family: Arial; max-width: 400px; margin: 50px auto; padding: 20px; border: 1px solid #ddd; border-radius: 8px; }
+        input { width: 100%; padding: 10px; margin: 8px 0; box-sizing: border-box; }
+        button { width: 100%; padding: 10px; background: #28a745; color: white; border: none; cursor: pointer; }
+        .msg { color: red; }
+    </style>
+</head>
+<body>
+    <h2>नया अकाउंट बनाएं (Register)</h2>
+    {% for message in messages %}
+        <p class="msg">{{ message }}</p>
+    {% endfor %}
+
+    <form method="POST">
+        {% csrf_token %}
+        <input type="text" name="username" placeholder="Username चुनें" required>
+        <input type="email" name="email" placeholder="Email डालें" required>
+        <input type="password" name="password" placeholder="Password बनाएं" required>
+        <button type="submit">Register करें</button>
+    </form>
+    <p>पहले से अकाउंट है? <a href="{% url 'login' %}">यहाँ Login करें</a></p>
+</body>
+</html>
